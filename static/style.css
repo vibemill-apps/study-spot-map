@@ -1,0 +1,182 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+#app {
+    display: flex;
+    height: 100vh;
+}
+
+#sidebar {
+    width: 360px;
+    background: white;
+    padding: 1rem;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#sidebar h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filters input, .filters select, .filters button {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 120px;
+}
+
+.filters button {
+    background: #4a90d9;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.filters button:hover {
+    background: #357abd;
+}
+
+#spot-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.spot-card {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.spot-card:hover {
+    background: #f0f0f0;
+    border-color: #4a90d9;
+}
+
+.spot-card.selected {
+    border-color: #4a90d9;
+    background: #e3f2fd;
+}
+
+.spot-card h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.vibe {
+    font-style: italic;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+#map-container {
+    flex: 1;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+#add-spot-panel {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+#add-spot-panel h2 {
+    margin-bottom: 0.75rem;
+}
+
+#add-spot-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#add-spot-panel label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+
+#add-spot-panel input, #add-spot-panel select, #add-spot-panel textarea {
+    padding: 0.4rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#add-spot-panel button {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#add-spot-panel button[type="submit"] {
+    background: #4a90d9;
+    color: white;
+}
+
+#add-spot-panel button[type="button"] {
+    background: #eee;
+    color: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    #app {
+        flex-direction: column;
+    }
+    #sidebar {
+        width: 100%;
+        height: 50vh;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+    #map-container {
+        height: 50vh;
+    }
+}
