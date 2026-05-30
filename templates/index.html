@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Study Spots</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div id="app">
+        <aside id="sidebar">
+            <h1>📚 Study Spots</h1>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Search by name..." />
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="library">Library</option>
+                    <option value="cafe">Cafe</option>
+                    <option value="study_room">Study Room</option>
+                    <option value="other">Other</option>
+                </select>
+                <button id="add-spot-btn">+ Add Spot</button>
+            </div>
+            <div id="spot-list"></div>
+            <div id="add-spot-panel" class="hidden">
+                <h2>Add a Study Spot</h2>
+                <form id="add-spot-form">
+                    <label>Name: <input type="text" name="name" required /></label>
+                    <label>Latitude: <input type="number" step="any" name="lat" required /></label>
+                    <label>Longitude: <input type="number" step="any" name="lng" required /></label>
+                    <label>Category:
+                        <select name="category">
+                            <option value="library">Library</option>
+                            <option value="cafe">Cafe</option>
+                            <option value="study_room">Study Room</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </label>
+                    <label>Noise Level (1-5): <input type="number" name="noise_level" min="1" max="5" value="3" /></label>
+                    <label>Availability (%): <input type="number" name="availability" min="0" max="100" value="50" /></label>
+                    <label>WiFi Quality (1-5): <input type="number" name="wifi_quality" min="1" max="5" value="3" /></label>
+                    <label>Vibe: <input type="text" name="vibe" /></label>
+                    <label>Voice Note: <textarea name="voice_note" rows="2"></textarea></label>
+                    <button type="submit">Submit</button>
+                    <button type="button" id="cancel-add">Cancel</button>
+                </form>
+            </div>
+        </aside>
+        <main id="map-container">
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/main.js"></script>
+</body>
+</html>
